@@ -1,0 +1,36 @@
+:root{--ink:#14100f;--ivory:#f1ece3;--wine:#7f1d1d;--gold:#c2a56d;--s:clamp(1.25rem,5vw,6rem);--d:"Bodoni Moda",Didot,serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font:300 1.0625rem/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,dt,.fill{font-family:var(--d);font-weight:400;line-height:1.08}em{color:var(--wine)}
+h2{font-size:clamp(2.2rem,5.5vw,5rem);text-wrap:balance}h3{font-size:1.6rem}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}section{scroll-margin-top:4rem}
+header{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:1rem var(--s);background:var(--ink);color:var(--ivory);border-bottom:1px solid #6b5a3a}
+.brand{font-size:1.25rem;text-decoration:none}nav{display:flex;gap:2rem}nav a,.u{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .15s;padding-bottom:3px}nav a:hover,.u:hover,.u:focus-visible{background-size:100% 1px}#menu{display:none}
+.hero{position:relative;min-height:max(100svh,56.25vw);display:grid;align-items:end;background:var(--ink);color:var(--ivory)}
+.hero>.foto{position:absolute;inset:0}.hero-t{position:relative;z-index:2;padding:8rem var(--s) 12vh}
+h1{font-size:clamp(2.8rem,7.5vw,8rem);max-width:13ch;margin:1rem 0 2.5rem}h1 em{display:block;color:var(--gold);font-size:.55em;margin-top:.5em}
+.btn{display:inline-block;border:1px solid var(--gold);padding:.9rem 1.6rem;border-radius:2px;text-decoration:none;transition:.15s}.btn:hover{background:var(--ivory);color:var(--ink)}
+.foto{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#3a2b27,#1b1513 70%);min-height:18rem}
+.foto::after{content:attr(data-alt);position:absolute;inset:1rem;border:1px solid #c2a56d55;display:grid;place-items:end center;padding:1rem;font:italic 1rem var(--d);color:var(--gold);text-align:center}
+.hero .foto::after{place-items:start end;margin-top:4rem;border:0}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .4s}.foto.ok img{opacity:1}
+.foto.ok::after{display:none}
+.foto.png,.foto.png.load{background:none;animation:none}.foto.png img{object-fit:contain}.grid li:hover .foto.png{box-shadow:none}
+.foto.load{background:linear-gradient(100deg,#1b1513 30%,#43332d 50%,#1b1513 70%) 0/300% 100%;animation:sk 1.2s linear infinite}@keyframes sk{to{background-position:-150% 0}}
+.marquee{overflow:hidden;background:var(--wine);color:var(--ivory);padding:1rem 0;font:italic 1.5rem var(--d)}.marquee>div{display:flex;width:max-content;animation:mq 30s linear infinite}.marquee span{min-width:25vw;padding:0 3rem;white-space:nowrap}.marquee:hover>div{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
+.maison{padding:9rem var(--s);max-width:90rem;margin:auto}.fill{font-size:clamp(1.9rem,4.2vw,4rem);line-height:1.3}.fill span{transition:opacity .2s}
+dl{display:flex;flex-wrap:wrap;gap:3rem 7rem;margin-top:5rem;justify-content:flex-end}dt{font-size:3.5rem;color:var(--wine);font-variant-numeric:tabular-nums}
+.col article{display:grid;grid-template-columns:7fr 5fr;align-items:center;background:var(--ivory)}.col .foto{height:80vh}.col article>div{padding:var(--s)}.col p{margin:1.5rem 0 2rem;max-width:32ch}
+.col .noir{background:var(--ink);color:var(--ivory);grid-template-columns:5fr 7fr}.noir .foto{order:2}.noir em{color:var(--gold)}
+.col article:last-child>div{background:var(--ivory);margin-left:-6rem;position:relative;z-index:2}
+.mod{padding:8rem var(--s)}.filtros{display:flex;flex-wrap:wrap;gap:1.5rem;margin:3rem 0}.filtros button{padding:.5rem 0;border-bottom:2px solid transparent}.filtros [aria-pressed=true]{border-color:var(--wine);font-weight:500}
+.grid{list-style:none;display:grid;grid-template-columns:repeat(12,1fr);gap:3rem 2rem;margin-bottom:3rem}.grid li{grid-column:span 5;transition:translate .15s}.grid li:nth-child(4n+2),.grid li:nth-child(4n+3){grid-column:span 7}.grid li:hover{translate:0 -8px}.grid li:hover .foto{box-shadow:0 1.5rem 2.5rem #14100f40}.grid .foto{height:clamp(20rem,38vw,36rem);margin-bottom:1.25rem}.grid b{font-weight:500}[hidden]{display:none!important}
+.atelier{background:var(--wine);color:var(--ivory);padding:7rem 0 7rem var(--s)}.atelier em{color:var(--ivory)}
+.rail{display:flex;gap:1px;overflow-x:auto;list-style:none;margin-top:3rem;cursor:grab;user-select:none;scrollbar-width:thin}.rail li{flex:0 0 min(75vw,24rem);border-top:1px solid #f1ece388;padding:2rem 3rem 3rem 0;margin-right:2rem}.rail p{margin-top:5rem}
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem;padding:8rem var(--s)}.faq h3 button{width:100%;text-align:left;padding:1.5rem 0;border-top:1px solid #14100f44;display:flex;justify-content:space-between;gap:1rem}.faq button::after{content:"+"}.faq [aria-expanded=true]::after{content:"−"}
+.ac{display:grid;grid-template-rows:0fr;visibility:hidden;transition:.25s}.ac p{overflow:hidden}.open{grid-template-rows:1fr;visibility:visible;padding-bottom:1.5rem}
+footer{background:var(--ink);color:var(--ivory);padding:5rem var(--s);display:grid;gap:1.5rem;justify-items:start}
+.js .up,.js .fade{opacity:0;transition:opacity .4s,transform .4s}.js .up{transform:translateY(28px)}.js .in{opacity:1;transform:none}
+@media(max-width:800px){.js #menu{display:block}.js nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ink);flex-direction:column;padding:1.5rem var(--s)}.js nav.aberto{display:flex}header{flex-wrap:wrap}nav{gap:1rem}
+.hero>.foto{inset:0}.hero .foto::after{place-items:center;margin:0}.col article,.col .noir,.faq{grid-template-columns:1fr}.noir .foto{order:0}.col .foto{height:65vh}.col article:last-child>div{margin:-3rem 1rem 0 0}.grid li,.grid li:nth-child(n){grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .up,.js .fade{opacity:1;transform:none}}
